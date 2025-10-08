@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survei Hotel BPS - Kota Banjarmasin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"/><circle cx="800" cy="300" r="150" fill="url(%23a)"/><circle cx="400" cy="700" r="120" fill="url(%23a)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #f0f8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Search Section */
+        .search-section {
+            padding: 6rem 0 4rem;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8efff 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .search-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.15);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .search-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .search-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .search-title h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .search-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e0e6ff;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+            min-width: 250px;
+        }
+
+        .search-input:focus {
+            border-color: #667eea;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Filters */
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .filter-group {
+            position: relative;
+        }
+
+        .filter-select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e6ff;
+            border-radius: 15px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Hotel Grid Preview */
+        .hotels-preview {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .hotel-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .hotel-image {
+            height: 220px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hotel-image::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Font Awesome 5 Free';
+            content: '\f19c';
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .hotel-rating {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .hotel-info {
+            padding: 2rem;
+        }
+
+        .hotel-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .hotel-location {
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hotel-features {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-tag {
+            background: linear-gradient(135deg, #e8efff, #f0f8ff);
+            color: #667eea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .hotel-price {
+            white-space: nowrap;   /* Jangan izinkan teks turun ke baris baru */
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            text-align: right;
+        }
+
+        /* Floating Elements */
+        .floating-shapes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .search-input {
+                min-width: unset;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .hotel-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .search-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .search-title h2 {
+                font-size: 2rem;
+            }
+
+            .hotel-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hotel-card {
+                margin: 0 0.5rem;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: #ecf0f1;
+            position: relative;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            color: #bdc3c7;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            padding: 0.5rem 0;
+            color: #bdc3c7;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li:hover {
+            color: #ecf0f1;
+        }
+
+        .footer-section ul li i {
+            width: 20px;
+            color: #667eea;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: #95a5a6;
+            margin: 0.5rem 0;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo img {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .footer-logo-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ecf0f1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-box .number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-box .label {
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 0 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 25px 25px 0 0;
+            overflow: hidden;
+        }
+
+        .modal-header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Font Awesome 5 Free';
+            content: '\f19c';
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            background: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-rating {
+            position: absolute;
+            bottom: 20px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        .modal-body {
+            padding: 3rem;
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .modal-location {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal-location i {
+            color: #667eea;
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8f9ff, #e8efff);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .info-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .info-section h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-section h3 i {
+            color: #667eea;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9ff;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .info-item i {
+            color: #667eea;
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        .info-item-content {
+            flex: 1;
+        }
+
+        .info-item-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-item-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .facilities-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .facility-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            background: white;
+            border: 2px solid #e8efff;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .facility-item:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .facility-item i {
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .description-text {
+            line-height: 1.8;
+            color: #555;
+            padding: 1.5rem;
+            background: #f8f9ff;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .contact-info h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .contact-item i {
+            width: 30px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                margin: 1rem;
+                max-height: 95vh;
+            }
+
+            .modal-body {
+                padding: 2rem 1.5rem;
+            }
+
+            .modal-title {
+                font-size: 1.8rem;
+            }
+
+            .modal-header {
+                height: 200px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .facilities-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    <!-- Floating Shapes -->
+    <div class="floating-shapes">
+        <div class="shape">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="30" fill="url(#gradient1)"/>
+                <defs>
+                    <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#667eea"/>
+                        <stop offset="100%" style="stop-color:#764ba2"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <div class="shape">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <rect width="80" height="80" rx="20" fill="url(#gradient2)"/>
+                <defs>
+                    <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#764ba2"/>
+                        <stop offset="100%" style="stop-color:#667eea"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <div class="shape">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <polygon points="20,0 40,40 0,40" fill="url(#gradient3)"/>
+                <defs>
+                    <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#667eea"/>
+                        <stop offset="100%" style="stop-color:#764ba2"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-hotel"></i> Statistik Hotel BPS
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#search">Pencarian</a></li>
+                <li><a href="#hotels">Hotel</a></li>
+                <!-- <li><a href="#statistics">Statistik</a></li> -->
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Statistik Hotel BPS</h1>
+            <p>Kota Banjarmasin</p>
+            <p>Temukan data lengkap hotel dan akomodasi di Banjarmasin berdasarkan survei resmi Badan Pusat Statistik</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Hotel Terdaftar</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2024</span>
+                    <span class="stat-label">Data Terkini</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Data BPS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section id="search" class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-title">
+                    <h2>Cari Hotel</h2>
+                    <p>Gunakan filter pencarian untuk menemukan hotel yang sesuai dengan kebutuhan Anda</p>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" class="search-input" placeholder="Masukkan nama hotel atau lokasi...">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i> Cari Hotel
+                    </button>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option value="">Pilih Kecamatan</option>
+                            <option value="banjarmasin-utara">Banjarmasin Utara</option>
+                            <option value="banjarmasin-timur">Banjarmasin Timur</option>
+                            <option value="banjarmasin-barat">Banjarmasin Barat</option>
+                            <option value="banjarmasin-selatan">Banjarmasin Selatan</option>
+                            <option value="banjarmasin-tengah">Banjarmasin Tengah</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option value="">Klasifikasi Hotel</option>
+                            <option value="bintang-5">Bintang 5</option>
+                            <option value="bintang-4">Bintang 4</option>
+                            <option value="bintang-3">Bintang 3</option>
+                            <option value="bintang-2">Bintang 2</option>
+                            <option value="bintang-1">Bintang 1</option>
+                            <option value="non-bintang">Non Bintang</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option value="">Jumlah Kamar</option>
+                            <option value="1-20">1-20 Kamar</option>
+                            <option value="21-50">21-50 Kamar</option>
+                            <option value="51-100">51-100 Kamar</option>
+                            <option value="100+">100+ Kamar</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <select class="filter-select">
+                            <option value="">Status Operasional</option>
+                            <option value="beroperasi">Beroperasi</option>
+                            <option value="renovasi">Sedang Renovasi</option>
+                            <option value="tutup-sementara">Tutup Sementara</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotels Preview -->
+    <section id="hotels" class="hotels-preview">
+        <div class="container">
+            <div class="section-title">
+                <h2>Daftar Hotel</h2>
+                <p>Hotel-hotel terpilih berdasarkan survei BPS Kota Banjarmasin</p>
+            </div>
+
+            <div class="hotel-grid">
+                
+            </div>
+        </div>
+    </section>
+
+     <!-- Modal Detail Hotel -->
+    <div id="hotelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-rating" id="modalRating">⭐</div>
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="modalLocation"></span>
+                </div>
+
+                <div class="modal-price" id="modalPrice"></div>
+
+                <!-- Informasi Dasar -->
+                <div class="info-section">
+                    <h3><i class="fas fa-info-circle"></i> Informasi Dasar</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-star"></i>
+                            <div class="info-item-content">
+                                <div class="info-item-label">Klasifikasi</div>
+                                <div class="info-item-value" id="modalClassification"></div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-door-open"></i>
+                            <div class="info-item-content">
+                                <div class="info-item-label">Jumlah Kamar</div>
+                                <div class="info-item-value" id="modalRooms"></div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-bed"></i>
+                            <div class="info-item-content">
+                                <div class="info-item-label">Tempat Tidur</div>
+                                <div class="info-item-value" id="modalBeds"></div>
+                            </div>
+                        </div>
+                        <!-- <div class="info-item">
+                            <i class="fas fa-users"></i>
+                            <div class="info-item-content">
+                                <div class="info-item-label">Tenaga Kerja</div>
+                                <div class="info-item-value" id="modalEmployees">68 Orang</div>
+                            </div>
+                        </div> -->
+                        <div class="info-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="info-item-content">
+                                <div class="info-item-label">Tingkat Hunian</div>
+                                <div class="info-item-value" id="modalOccupancy"></div>
+                            </div>
+                        </div>
+                        <!-- <div class="info-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="info-item-content">
+                                <div class="info-item-label">Status</div>
+                                <div class="info-item-value" id="modalStatus">Beroperasi</div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+
+                <!-- Fasilitas -->
+                <div class="info-section">
+                    <h3><i class="fas fa-concierge-bell"></i> Jenis Kamar Hotel</h3>
+                    <div class="facilities-list" id="modalFacilities">
+                        
+                    </div>
+                </div>
+
+                <!-- Deskripsi -->
+                <!-- <div class="info-section">
+                    <h3><i class="fas fa-file-alt"></i> Deskripsi</h3>
+                    <p class="description-text" id="modalDescription">
+                        Hotel ini merupakan salah satu hotel berbintang di Kota Banjarmasin yang menyediakan berbagai fasilitas lengkap untuk kenyamanan tamu. Berlokasi strategis di pusat kota, hotel ini mudah diakses dari berbagai tempat wisata dan pusat perbelanjaan.
+                    </p>
+                </div> -->
+
+                <!-- Informasi Kontak -->
+                <div class="contact-info">
+                    <h3><i class="fas fa-address-book"></i> Informasi Kontak</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span id="modalAddress"></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span id="modalPhone"></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span id="modalEmail"></span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <span id="modalWebsite"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <!-- BPS Info Section -->
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <div class="footer-logo img">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="footer-logo-text">BPS Kota Banjarmasin</div>
+                </div>
+                <p>Badan Pusat Statistik Kota Banjarmasin adalah instansi pemerintah yang bertugas mengumpulkan, mengolah, dan menyajikan data statistik resmi untuk mendukung pembangunan daerah.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Website Resmi">
+                        <i class="fas fa-globe"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-section">
+                <h3>Informasi Kontak</h3>
+                <ul>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Jl. Gatot Subroto No.5, Kuripan, Kec. Banjarmasin Tim., Kota Banjarmasin, Kalimantan Selatan 70238                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        (0511) 3354620
+                    </li>
+                    <li>
+                        <i class="fas fa-fax"></i>
+                        (0511) 3354621
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        bps6371@bps.go.id
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        Senin - Jumat: 07:30 - 16:00 WITA
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h3>Tautan Cepat</h3>
+                <ul>
+                    <li>
+                        <i class="fas fa-chart-line"></i>
+                        Statistik Pariwisata
+                    </li>
+                    <li>
+                        <i class="fas fa-building"></i>
+                        Data Akomodasi
+                    </li>
+                    <li>
+                        <i class="fas fa-file-alt"></i>
+                        Publikasi BPS
+                    </li>
+                    <li>
+                        <i class="fas fa-calendar-alt"></i>
+                        Survei Hotel
+                    </li>
+                    <li>
+                        <i class="fas fa-download"></i>
+                        Download Data
+                    </li>
+                    <li>
+                        <i class="fas fa-question-circle"></i>
+                        FAQ & Bantuan
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Statistics -->
+            <!-- <div class="footer-section">
+                <h3>Statistik Terkini</h3>
+                <p>Data hotel dan akomodasi berdasarkan survei BPS tahun 2024:</p>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="number">154</span>
+                        <span class="label">Total Hotel</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="number">8,450</span>
+                        <span class="label">Total Kamar</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="number">15,200</span>
+                        <span class="label">Total Tempat Tidur</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="number">2,840</span>
+                        <span class="label">Tenaga Kerja</span>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Badan Pusat Statistik Kota Banjarmasin. Semua hak cipta dilindungi.</p>
+            <p>Website ini menyajikan data resmi hasil Survei Hotel yang dilakukan oleh BPS Kota Banjarmasin</p>
+            <p>Untuk informasi lebih lanjut, kunjungi: <strong>banjarmasinkota.bps.go.id</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        // Data hotel lengkap
+        // const hotelData = {
+        //     hotel1: {
+        //         name: "Grand Palace Hotel",
+        //         rating: "⭐ 4.2",
+        //         location: "Banjarmasin Tengah",
+        //         price: "Rp 450.000/malam",
+        //         classification: "Bintang 4",
+        //         rooms: "85 Kamar",
+        //         beds: "140 Unit",
+        //         employees: "68 Orang",
+        //         occupancy: "72%",
+        //         status: "Beroperasi",
+        //         address: "Jl. Lambung Mangkurat No. 32, Banjarmasin Tengah, Kalimantan Selatan",
+        //         phone: "(0511) 3369999",
+        //         email: "info@grandpalacehotel.com",
+        //         website: "www.grandpalacehotel.com",
+        //         description: "Grand Palace Hotel merupakan salah satu hotel berbintang di Kota Banjarmasin yang menyediakan berbagai fasilitas lengkap untuk kenyamanan tamu. Berlokasi strategis di pusat kota, hotel ini mudah diakses dari berbagai tempat wisata dan pusat perbelanjaan. Dibangun sejak tahun 2010, hotel ini telah melayani ribuan tamu domestik dan mancanegara.",
+        //         facilities: ["WiFi Gratis", "Restaurant", "Kolam Renang", "Parkir", "Fitness Center", "Spa & Massage", "Room Service 24 Jam", "Laundry"]
+        //     },
+        //     hotel2: {
+        //         name: "Swiss-Belhotel Borneo",
+        //         rating: "⭐ 4.0",
+        //         location: "Banjarmasin Utara",
+        //         price: "Rp 520.000/malam",
+        //         classification: "Bintang 4",
+        //         rooms: "150 Kamar",
+        //         beds: "280 Unit",
+        //         employees: "125 Orang",
+        //         occupancy: "78%",
+        //         status: "Beroperasi",
+        //         address: "Jl. Pangeran Antasari No. 86, Banjarmasin Utara, Kalimantan Selatan",
+        //         phone: "(0511) 4392222",
+        //         email: "reservation@swiss-belhotel.com",
+        //         website: "www.swiss-belhotel.com/banjarmasin",
+        //         description: "Swiss-Belhotel Borneo adalah hotel internasional yang menghadirkan standar pelayanan kelas dunia di Banjarmasin. Dengan arsitektur modern dan fasilitas premium, hotel ini menjadi pilihan utama untuk wisatawan bisnis dan leisure. Hotel ini juga dilengkapi dengan ballroom berkapasitas 500 orang untuk berbagai acara.",
+        //         facilities: ["WiFi Gratis", "Restaurant & Bar", "Kolam Renang Outdoor", "Parkir Luas", "Gym Modern", "Business Center", "Meeting Rooms", "Airport Shuttle"]
+        //     },
+        //     hotel3: {
+        //         name: "Hotel Roditha",
+        //         rating: "⭐ 3.8",
+        //         location: "Banjarmasin Selatan",
+        //         price: "Rp 280.000/malam",
+        //         classification: "Bintang 3",
+        //         rooms: "45 Kamar",
+        //         beds: "65 Unit",
+        //         employees: "32 Orang",
+        //         occupancy: "65%",
+        //         status: "Beroperasi",
+        //         address: "Jl. Ahmad Yani Km. 5, Banjarmasin Selatan, Kalimantan Selatan",
+        //         phone: "(0511) 3256789",
+        //         email: "reservation@hotelroditha.com",
+        //         website: "www.hotelroditha.com",
+        //         description: "Hotel Roditha adalah hotel keluarga yang menawarkan kenyamanan dengan harga terjangkau. Terletak di lokasi strategis dengan akses mudah ke bandara dan pusat kota. Hotel ini cocok untuk wisatawan yang mencari penginapan nyaman dengan budget ekonomis namun tetap berkualitas.",
+        //         facilities: ["WiFi Gratis", "Restaurant", "Parkir", "AC", "TV Kabel", "Coffee Shop", "Mini Market"]
+        //     },
+        //     hotel4: {
+        //         name: "Mercure Banjarmasin",
+        //         rating: "⭐ 4.5",
+        //         location: "Banjarmasin Barat",
+        //         price: "Rp 680.000/malam",
+        //         classification: "Bintang 4",
+        //         rooms: "120 Kamar",
+        //         beds: "200 Unit",
+        //         employees: "95 Orang",
+        //         occupancy: "82%",
+        //         status: "Beroperasi",
+        //         address: "Jl. Kapten P. Tendean No. 68, Banjarmasin Barat, Kalimantan Selatan",
+        //         phone: "(0511) 6779888",
+        //         email: "info@mercure-banjarmasin.com",
+        //         website: "www.mercure.com/banjarmasin",
+        //         description: "Mercure Banjarmasin adalah bagian dari jaringan hotel internasional Accor yang terkenal dengan pelayanan premium. Hotel ini menawarkan pengalaman menginap mewah dengan sentuhan budaya lokal Kalimantan. Dilengkapi dengan fasilitas lengkap termasuk spa tradisional dan restoran fine dining.",
+        //         facilities: ["WiFi Premium", "Fine Dining Restaurant", "Rooftop Pool", "Valet Parking", "Spa & Wellness", "Executive Lounge", "Concierge Service", "Kids Club"]
+        //     },
+        //     hotel5: {
+        //         name: "Hotel Banjarmasin",
+        //         rating: "⭐ 3.5",
+        //         location: "Banjarmasin Timur",
+        //         price: "Rp 180.000/malam",
+        //         classification: "Bintang 2",
+        //         rooms: "30 Kamar",
+        //         beds: "42 Unit",
+        //         employees: "18 Orang",
+        //         occupancy: "58%",
+        //         status: "Beroperasi",
+        //         address: "Jl. Sudirman No. 15, Banjarmasin Timur, Kalimantan Selatan",
+        //         phone: "(0511) 3345678",
+        //         email: "info@hotelbanjarmasin.com",
+        //         website: "www.hotelbanjarmasin.com",
+        //         description: "Hotel Banjarmasin adalah hotel budget yang menawarkan penginapan sederhana namun bersih dan nyaman. Cocok untuk backpacker dan wisatawan yang mencari akomodasi ekonomis. Terletak dekat dengan pasar tradisional dan area kuliner khas Banjarmasin.",
+        //         facilities: ["WiFi", "AC", "TV", "Parkir", "Breakfast", "24 Hour Front Desk"]
+        //     },
+        //     hotel6: {
+        //         name: "Aston Banjarmasin",
+        //         rating: "⭐ 4.1",
+        //         location: "Banjarmasin Tengah",
+        //         price: "Rp 550.000/malam",
+        //         classification: "Bintang 4",
+        //         rooms: "200 Kamar",
+        //         beds: "350 Unit",
+        //         employees: "145 Orang",
+        //         occupancy: "75%",
+        //         status: "Beroperasi",
+        //         address: "Jl. RE Martadinata No. 99, Banjarmasin Tengah, Kalimantan Selatan",
+        //         phone: "(0511) 7776666",
+        //         email: "reservation@astonbanjarmasin.com",
+        //         website: "www.astonbanjarmasin.com",
+        //         description: "Aston Banjarmasin adalah hotel besar dengan kapasitas kamar terbanyak di kota ini. Menawarkan berbagai tipe kamar dari standard hingga presidential suite. Hotel ini populer untuk acara MICE (Meeting, Incentive, Convention, Exhibition) dengan ballroom berkapasitas 1000 orang.",
+        //         facilities: ["WiFi Coverage", "Multiple Restaurants", "Infinity Pool", "Underground Parking", "State-of-art Gym", "Grand Ballroom", "Business Center", "Shopping Arcade"]
+        //     }
+        // };
+
+        function openModal(hotel) {
+            document.getElementById("modalTitle").textContent = hotel["nama"];
+            document.getElementById("modalRating").textContent = "⭐ " + hotel.rating;
+            document.getElementById("modalLocation").textContent = hotel.kecamatan;
+            document.getElementById("modalPrice").textContent = formatHarga(hotel.harga_min, hotel.harga_max);
+            document.getElementById("modalClassification").textContent = hotel.klasifikasi;
+            document.getElementById("modalRooms").textContent = hotel["jk"] + " Kamar";
+            document.getElementById("modalOccupancy").textContent = hotel["TPK"] + "%";
+            document.getElementById("modalBeds").textContent = hotel["jb"] + " Unit";
+            // document.getElementById("modalStatus").textContent = hotel.Status;
+            document.getElementById("modalAddress").textContent = hotel.alamat;
+            document.getElementById("modalPhone").textContent = hotel.Telepon;
+            document.getElementById("modalEmail").textContent = hotel.Email;
+            document.getElementById("modalWebsite").textContent = hotel.Website;
+            // document.getElementById("modalDescription").textContent = hotel.Deskripsi;
+
+            const facilities = hotel.Jenis_Kamar.split(",").map(f => f.trim());
+            // const facilitiesContainer = document.getElementById('modalFacilities');
+            // facilitiesContainer.innerHTML = '';
+            // hotel.facilities.forEach(facility => {
+            //     const facilityItem = document.createElement('div');
+            //     facilityItem.className = 'facility-item';
+            //     facilityItem.innerHTML = `
+            //         <i class="fas fa-check"></i>
+            //         <span>${facility}</span>
+            //     `;
+            //     facilitiesContainer.appendChild(facilityItem);
+            // });
+            const container = document.getElementById("modalFacilities");
+            container.innerHTML = facilities.map(f => `<div class="facility-item"><i class="fas fa-check"></i><span>${f}</span></div>`).join("");
+
+
+            // Show modal
+            const modal = document.getElementById('hotelModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // function openModal(hotelId) {
+        //     const hotel = hotelData[hotelId];
+        //     if (!hotel) return;
+
+        //     // Update modal content
+        //     document.getElementById('modalTitle').textContent = hotel.name;
+        //     document.getElementById('modalRating').textContent = hotel.rating;
+        //     document.getElementById('modalLocation').textContent = hotel.location;
+        //     document.getElementById('modalPrice').textContent = hotel.price;
+        //     document.getElementById('modalClassification').textContent = hotel.classification;
+        //     document.getElementById('modalRooms').textContent = hotel.rooms;
+        //     document.getElementById('modalBeds').textContent = hotel.beds;
+        //     document.getElementById('modalEmployees').textContent = hotel.employees;
+        //     document.getElementById('modalOccupancy').textContent = hotel.occupancy;
+        //     document.getElementById('modalStatus').textContent = hotel.status;
+        //     document.getElementById('modalAddress').textContent = hotel.address;
+        //     document.getElementById('modalPhone').textContent = hotel.phone;
+        //     document.getElementById('modalEmail').textContent = hotel.email;
+        //     document.getElementById('modalWebsite').textContent = hotel.website;
+        //     document.getElementById('modalDescription').textContent = hotel.description;
+
+        //     // Update facilities
+        //     const facilitiesContainer = document.getElementById('modalFacilities');
+        //     facilitiesContainer.innerHTML = '';
+        //     hotel.facilities.forEach(facility => {
+        //         const facilityItem = document.createElement('div');
+        //         facilityItem.className = 'facility-item';
+        //         facilityItem.innerHTML = `
+        //             <i class="fas fa-check"></i>
+        //             <span>${facility}</span>
+        //         `;
+        //         facilitiesContainer.appendChild(facilityItem);
+        //     });
+
+        //     // Show modal
+        //     const modal = document.getElementById('hotelModal');
+        //     modal.classList.add('active');
+        //     document.body.style.overflow = 'hidden';
+        // }
+
+        function closeModal() {
+            const modal = document.getElementById('hotelModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('hotelModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Add cursor pointer style to hotel cards
+        document.querySelectorAll('.hotel-card').forEach(card => {
+            card.style.cursor = 'pointer';
+        });
+
+        const apiURL = "https://script.google.com/macros/s/AKfycbw1nHpcaouXnqcVixTR7cQO3_qXdYkT4S9ElsLqZT1B4RWYAfVrCf6SxN72TWBO-YR-sA/exec";
+
+        async function loadHotels() {
+            const res = await fetch(apiURL);
+            const hotels = await res.json();
+
+            const grid = document.querySelector(".hotel-grid");
+            grid.innerHTML = ""; // hapus dummy
+
+            hotels.forEach(hotel => {
+                const card = document.createElement("div");
+                card.className = "hotel-card";
+                card.onclick = () => openModal(hotel);
+
+                card.innerHTML = `
+                <div class="hotel-image">
+                    <div class="hotel-rating">⭐ ${hotel.rating}</div>
+                </div>
+                <div class="hotel-info">
+                    <h3 class="hotel-name">${hotel["nama"]}</h3>
+                    <div class="hotel-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>${hotel.kecamatan}</span>
+                    </div>
+                    <div class="hotel-features">
+                        <span class="feature-tag">${hotel.klasifikasi}</span>
+                        <span class="feature-tag">${hotel["jk"]} Kamar</span>
+                        <span class="feature-tag">${hotel.TPK}% TPK</span>
+                    </div>
+                    <div class="hotel-price">${formatHarga(hotel.harga_min, hotel.harga_max)}</div>
+                </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function formatHarga(min, max) {
+            // Jika data tidak ada (null, undefined, atau 0)
+            if (!min && !max) return ''; 
+
+            // Jika hanya salah satu yang ada
+            if (!min) return 'Rp' + max.toLocaleString('id-ID');
+            if (!max) return 'Rp' + min.toLocaleString('id-ID');
+
+            // Jika sama → tampilkan satu harga
+            if (min === max) return 'Rp' + min.toLocaleString('id-ID');
+
+            // Jika beda → tampilkan range
+            return `Rp${min.toLocaleString('id-ID')} – Rp${max.toLocaleString('id-ID')}`;
+        }
+
+        loadHotels();
+
+    </script>
+</body>
+</html>
